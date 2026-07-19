@@ -1,0 +1,122 @@
+[
+  [
+    "cmd",
+    "curl -s -X POST http://localhost:8080/api/auth/login \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"email\":\"admin@example.com\",\"password\":\"admin123\"}'"
+  ],
+  [
+    "status",
+    "HTTP/1.1 200 OK"
+  ],
+  [
+    "json",
+    "{\n  \"token\": \"tok_101_77090\",\n  \"userId\": 101,\n  \"role\": \"ADMIN\"\n}"
+  ],
+  [
+    "cmd",
+    "curl -s -X POST http://localhost:8080/api/auth/login \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"email\":\"user@example.com\",\"password\":\"user1234\"}'"
+  ],
+  [
+    "status",
+    "HTTP/1.1 200 OK"
+  ],
+  [
+    "json",
+    "{\n  \"token\": \"tok_102_00762\",\n  \"userId\": 102,\n  \"role\": \"USER\"\n}"
+  ],
+  [
+    "cmd",
+    "curl -s -X POST http://localhost:8080/api/complaints \\\n  -H \"X-Auth: tok_102_00762\" -H \"Content-Type: application/json\" \\\n  -d '{\"title\":\"Projector not working\",\"description\":\"Projector in Lab 3 is not turning on after power cycle, tried two different cables\",\"category\":\"IT\",\"priority\":\"HIGH\"}'"
+  ],
+  [
+    "status",
+    "HTTP/1.1 200 OK"
+  ],
+  [
+    "json",
+    "{\n  \"id\": 1001,\n  \"userId\": 102,\n  \"title\": \"Projector not working\",\n  \"description\": \"Projector in Lab 3 is not turning on after power cycle, tried two different cables\",\n  \"category\": \"IT\",\n  \"priority\": \"HIGH\",\n  \"status\": \"OPEN\",\n  \"createdAt\": \"2026-07-19T05:57:45.387439+00:00\",\n  \"updatedAt\": \"2026-07-19T05:57:45.387583+00:00\",\n  \"assigneeId\": null,\n  \"resolutionNote\": null,\n  \"comments\": []\n}"
+  ],
+  [
+    "cmd",
+    "curl -s -X PATCH http://localhost:8080/api/complaints/1001/assign \\\n  -H \"X-Auth: tok_102_00762\" -H \"Content-Type: application/json\" \\\n  -d '{\"assigneeId\":101}'"
+  ],
+  [
+    "status",
+    "HTTP/1.1 403 Forbidden"
+  ],
+  [
+    "json",
+    "{\n  \"error\": \"Admin only\",\n  \"status\": 403,\n  \"timestamp\": \"2026-07-19T05:57:45.387676+00:00\"\n}"
+  ],
+  [
+    "cmd",
+    "curl -s -X PATCH http://localhost:8080/api/complaints/1001/assign \\\n  -H \"X-Auth: tok_101_77090\" -H \"Content-Type: application/json\" \\\n  -d '{\"assigneeId\":101}'"
+  ],
+  [
+    "status",
+    "HTTP/1.1 200 OK"
+  ],
+  [
+    "json",
+    "{\n  \"id\": 1001,\n  \"userId\": 102,\n  \"title\": \"Projector not working\",\n  \"description\": \"Projector in Lab 3 is not turning on after power cycle, tried two different cables\",\n  \"category\": \"IT\",\n  \"priority\": \"HIGH\",\n  \"status\": \"IN_PROGRESS\",\n  \"createdAt\": \"2026-07-19T05:57:45.387439+00:00\",\n  \"updatedAt\": \"2026-07-19T05:57:45.387693+00:00\",\n  \"assigneeId\": 101,\n  \"resolutionNote\": null,\n  \"comments\": []\n}"
+  ],
+  [
+    "cmd",
+    "curl -s -X POST http://localhost:8080/api/complaints/1001/comments \\\n  -H \"X-Auth: tok_102_00762\" -H \"Content-Type: application/json\" \\\n  -d '{\"text\":\"Please update by evening, we have a class scheduled\"}'"
+  ],
+  [
+    "status",
+    "HTTP/1.1 200 OK"
+  ],
+  [
+    "json",
+    "{\n  \"id\": 1001,\n  \"userId\": 102,\n  \"title\": \"Projector not working\",\n  \"description\": \"Projector in Lab 3 is not turning on after power cycle, tried two different cables\",\n  \"category\": \"IT\",\n  \"priority\": \"HIGH\",\n  \"status\": \"IN_PROGRESS\",\n  \"createdAt\": \"2026-07-19T05:57:45.387439+00:00\",\n  \"updatedAt\": \"2026-07-19T05:57:45.387721+00:00\",\n  \"assigneeId\": 101,\n  \"resolutionNote\": null,\n  \"comments\": [\n    {\n      \"id\": 5001,\n      \"authorId\": 102,\n      \"authorName\": \"Student\",\n      \"text\": \"Please update by evening, we have a class scheduled\",\n      \"createdAt\": \"2026-07-19T05:57:45.387713+00:00\"\n    }\n  ]\n}"
+  ],
+  [
+    "cmd",
+    "curl -s -X PATCH http://localhost:8080/api/complaints/1001/status \\\n  -H \"X-Auth: tok_101_77090\" -H \"Content-Type: application/json\" \\\n  -d '{\"status\":\"RESOLVED\"}'"
+  ],
+  [
+    "status",
+    "HTTP/1.1 200 OK"
+  ],
+  [
+    "json",
+    "{\n  \"id\": 1001,\n  \"userId\": 102,\n  \"title\": \"Projector not working\",\n  \"description\": \"Projector in Lab 3 is not turning on after power cycle, tried two different cables\",\n  \"category\": \"IT\",\n  \"priority\": \"HIGH\",\n  \"status\": \"RESOLVED\",\n  \"createdAt\": \"2026-07-19T05:57:45.387439+00:00\",\n  \"updatedAt\": \"2026-07-19T05:57:45.387774+00:00\",\n  \"assigneeId\": 101,\n  \"resolutionNote\": null,\n  \"comments\": [\n    {\n      \"id\": 5001,\n      \"authorId\": 102,\n      \"authorName\": \"Student\",\n      \"text\": \"Please update by evening, we have a class scheduled\",\n      \"createdAt\": \"2026-07-19T05:57:45.387713+00:00\"\n    }\n  ]\n}"
+  ],
+  [
+    "cmd",
+    "curl -s -X PATCH http://localhost:8080/api/complaints/1001/status \\\n  -H \"X-Auth: tok_102_00762\" -H \"Content-Type: application/json\" \\\n  -d '{\"status\":\"CLOSED\"}'"
+  ],
+  [
+    "status",
+    "HTTP/1.1 200 OK"
+  ],
+  [
+    "json",
+    "{\n  \"id\": 1001,\n  \"userId\": 102,\n  \"title\": \"Projector not working\",\n  \"description\": \"Projector in Lab 3 is not turning on after power cycle, tried two different cables\",\n  \"category\": \"IT\",\n  \"priority\": \"HIGH\",\n  \"status\": \"CLOSED\",\n  \"createdAt\": \"2026-07-19T05:57:45.387439+00:00\",\n  \"updatedAt\": \"2026-07-19T05:57:45.387890+00:00\",\n  \"assigneeId\": 101,\n  \"resolutionNote\": null,\n  \"comments\": [\n    {\n      \"id\": 5001,\n      \"authorId\": 102,\n      \"authorName\": \"Student\",\n      \"text\": \"Please update by evening, we have a class scheduled\",\n      \"createdAt\": \"2026-07-19T05:57:45.387713+00:00\"\n    }\n  ]\n}"
+  ],
+  [
+    "cmd",
+    "curl -s -G http://localhost:8080/api/complaints/search \\\n  -H \"X-Auth: tok_101_77090\" \\\n  --data-urlencode \"category=IT\""
+  ],
+  [
+    "status",
+    "HTTP/1.1 200 OK"
+  ],
+  [
+    "json",
+    "[\n  {\n    \"id\": 1001,\n    \"userId\": 102,\n    \"title\": \"Projector not working\",\n    \"description\": \"Projector in Lab 3 is not turning on after power cycle, tried two different cables\",\n    \"category\": \"IT\",\n    \"priority\": \"HIGH\",\n    \"status\": \"CLOSED\",\n    \"createdAt\": \"2026-07-19T05:57:45.387439+00:00\",\n    \"updatedAt\": \"2026-07-19T05:57:45.387890+00:00\",\n    \"assigneeId\": 101,\n    \"resolutionNote\": null,\n    \"comments\": [\n      {\n        \"id\": 5001,\n        \"authorId\": 102,\n        \"authorName\": \"Student\",\n        \"text\": \"Please update by evening, we have a class scheduled\",\n        \"createdAt\": \"2026-07-19T05:57:45.387713+00:00\"\n      }\n    ]\n  },\n  {\n    \"id\": 1002,\n    \"userId\": 102,\n    \"title\": \"Wifi down in hostel block B\",\n    \"description\": \"Wifi has been down in hostel block B since this morning, affecting online classes\",\n    \"category\": \"IT\",\n    \"priority\": \"CRITICAL\",\n    \"status\": \"OPEN\",\n    \"createdAt\": \"2026-07-19T05:57:45.387945+00:00\",\n    \"updatedAt\": \"2026-07-19T05:57:45.387949+00:00\",\n    \"assigneeId\": null,\n    \"resolutionNote\": null,\n    \"comments\": []\n  }\n]"
+  ],
+  [
+    "cmd",
+    "curl -s -X POST http://localhost:8080/api/complaints \\\n  -H \"X-Auth: tok_102_00762\" -H \"Content-Type: application/json\" \\\n  -d '{\"title\":\"AC\",\"description\":\"too short\",\"category\":\"FACILITY\",\"priority\":\"LOW\"}'"
+  ],
+  [
+    "status",
+    "HTTP/1.1 400 Bad Request"
+  ],
+  [
+    "json",
+    "{\n  \"error\": \"title must be at least 3 characters\",\n  \"status\": 400,\n  \"timestamp\": \"2026-07-19T05:57:45.388054+00:00\"\n}"
+  ]
+]

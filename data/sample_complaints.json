@@ -1,0 +1,33 @@
+[
+  {
+    "id": 1001,
+    "userId": 102,
+    "title": "Projector not working",
+    "description": "Projector in Lab 3 is not turning on after power cycle, tried two different cables",
+    "category": "IT",
+    "priority": "HIGH",
+    "status": "CLOSED",
+    "assigneeId": 101,
+    "resolutionNote": null,
+    "comments": [
+      {
+        "id": 5001,
+        "authorId": 102,
+        "authorName": "Student",
+        "text": "Please update by evening, we have a class scheduled"
+      }
+    ]
+  },
+  {
+    "id": 1002,
+    "userId": 102,
+    "title": "Wifi down in hostel block B",
+    "description": "Wifi has been down in hostel block B since this morning, affecting online classes",
+    "category": "IT",
+    "priority": "CRITICAL",
+    "status": "OPEN",
+    "assigneeId": null,
+    "resolutionNote": null,
+    "comments": []
+  }
+]
